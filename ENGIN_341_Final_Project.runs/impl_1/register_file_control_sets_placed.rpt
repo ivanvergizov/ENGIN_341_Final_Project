@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Sun Nov 29 09:46:37 2026
+| Date         : Sun Nov 29 14:16:03 2026
 | Host         : thinkpadp1gen4 running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file register_file_control_sets_placed.rpt
 | Design       : register_file
@@ -73,13 +73,13 @@ Table of Contents
 +----------------+-----------------+------------------+------------------+----------------+--------------+
 |  Clock Signal  |  Enable Signal  | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
 +----------------+-----------------+------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG | registers[3][0] | reset_IBUF       |                6 |             16 |         2.67 |
 |  clk_IBUF_BUFG | registers[0][0] | reset_IBUF       |                7 |             16 |         2.29 |
-|  clk_IBUF_BUFG | registers[4][0] | reset_IBUF       |                6 |             16 |         2.67 |
-|  clk_IBUF_BUFG | registers[5][0] | reset_IBUF       |                8 |             16 |         2.00 |
-|  clk_IBUF_BUFG | registers[6][0] | reset_IBUF       |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG | registers[3][0] | reset_IBUF       |                6 |             16 |         2.67 |
 |  clk_IBUF_BUFG | registers[1][0] | reset_IBUF       |                7 |             16 |         2.29 |
+|  clk_IBUF_BUFG | registers[6][0] | reset_IBUF       |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG | registers[4][0] | reset_IBUF       |                6 |             16 |         2.67 |
 |  clk_IBUF_BUFG | registers[7][0] | reset_IBUF       |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | registers[5][0] | reset_IBUF       |                8 |             16 |         2.00 |
 |  clk_IBUF_BUFG | registers[2][0] | reset_IBUF       |                6 |             16 |         2.67 |
 +----------------+-----------------+------------------+------------------+----------------+--------------+
 
