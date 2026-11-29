@@ -2,3 +2,6 @@ Running: xsim.dir/tb_program_counter_behav/xsimk.exe -simmode gui -wdb tb_progra
 Design successfully loaded
 Design Loading Memory Usage: 12372 KB (Peak: 12372 KB)
 Design Loading CPU Usage: 31 ms
+Simulation completed
+Simulation Memory Usage: 13608 KB (Peak: 13608 KB)
+Simulation CPU Usage: 77 ms
