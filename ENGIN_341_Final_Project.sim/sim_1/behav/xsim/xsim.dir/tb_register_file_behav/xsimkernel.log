@@ -2,3 +2,6 @@ Running: xsim.dir/tb_register_file_behav/xsimk.exe -simmode gui -wdb tb_register
 Design successfully loaded
 Design Loading Memory Usage: 12376 KB (Peak: 12376 KB)
 Design Loading CPU Usage: 15 ms
+Simulation completed
+Simulation Memory Usage: 13592 KB (Peak: 13592 KB)
+Simulation CPU Usage: 124 ms
