@@ -1,7 +1,7 @@
 Vivado Simulator v2025.2
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_register_file_behav xil_defaultlib.tb_register_file -log elaborate.log 
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_program_counter_behav xil_defaultlib.tb_program_counter -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
@@ -12,6 +12,6 @@ Compiling package std.standard
 Compiling package std.textio
 Compiling package ieee.std_logic_1164
 Compiling package ieee.numeric_std
-Compiling architecture rtl of entity xil_defaultlib.register_file [register_file_default]
-Compiling architecture sim of entity xil_defaultlib.tb_register_file
-Built simulation snapshot tb_register_file_behav
+Compiling architecture rtl of entity xil_defaultlib.program_counter [program_counter_default]
+Compiling architecture sim of entity xil_defaultlib.tb_program_counter
+Built simulation snapshot tb_program_counter_behav
