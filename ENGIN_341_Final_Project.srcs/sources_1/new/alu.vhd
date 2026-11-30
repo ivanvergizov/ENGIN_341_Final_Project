@@ -38,6 +38,8 @@ begin
                 result <= a(14 downto 0) & '0';
             when "111" => -- SRL
                 result <= '0' & a(15 downto 1);
+            when others =>
+                result <= (others => '0');
         end case;
     end process;
     alu_out <= result;

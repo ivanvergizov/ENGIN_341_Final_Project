@@ -3,11 +3,11 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Sun Nov 29 09:45:21 2026
-# Process ID         : 32644
+# Start of session at: Sun Nov 29 22:43:46 2026
+# Process ID         : 33888
 # Current directory  : C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.runs/synth_1
-# Command line       : vivado.exe -log register_file.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source register_file.tcl
-# Log file           : C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.runs/synth_1/register_file.vds
+# Command line       : vivado.exe -log instruction_fetch.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source instruction_fetch.tcl
+# Log file           : C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.runs/synth_1/instruction_fetch.vds
 # Journal file       : C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.runs/synth_1\vivado.jou
 # Running On         : thinkpadp1gen4
 # Platform           : Windows Server 2016 or Windows 10
@@ -19,6 +19,6 @@
 # Host memory        : 68412 MB
 # Swap memory        : 4294 MB
 # Total Virtual      : 72707 MB
-# Available Virtual  : 39583 MB
+# Available Virtual  : 39973 MB
 #-----------------------------------------------------------
-source register_file.tcl -notrace
+source instruction_fetch.tcl -notrace

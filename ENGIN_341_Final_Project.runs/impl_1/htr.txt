@@ -7,4 +7,4 @@ REM Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 REM Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 REM
 
-vivado -log register_file.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source register_file.tcl -notrace
+vivado -log instruction_fetch.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source instruction_fetch.tcl -notrace
