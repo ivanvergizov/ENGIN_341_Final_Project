@@ -26,9 +26,12 @@ architecture rtl of cpu is
     signal sr1d, sr2d, imm16: std_logic_vector(15 downto 0);
     signal a, b, alu_b: std_logic_vector(15 downto 0);
     signal alu_out, alu_out_saved, write_data: std_logic_vector(15 downto 0);
+    
+    signal zero, mem_write, alu_or_mem: std_logic;
+    signal read_data: std_logic_vector(15 downto 0);
 begin
     alu_b <= imm16 when reg_or_imm = '1' else b;
-    write_data <= alu_out_saved;
+    write_data <= alu_out_saved when alu_or_mem = '1' else read_data;
 
     pc_debug <= pc;
     reg_w_debug <= reg_w;
@@ -66,6 +69,9 @@ begin
             reset => reset,
             opcode => opcode,
             fn => ir(2 downto 0),
+            zero => zero,
+            mem_write => mem_write,
+            alu_or_mem => alu_or_mem,
             ir_write => ir_write,
             alu_out_write => alu_out_write,
             reg_w => reg_w,
@@ -109,7 +115,16 @@ begin
             b => alu_b,
             alu_op => alu_op,
             alu_out => alu_out,
-            zero => open
+            zero => zero
+        );
+        
+    data_memory_unit: entity work.data_memory
+        port map(
+            clk => clk,
+            address => alu_out_saved(7 downto 0),
+            write_data => b,
+            read_data => read_data,
+            mem_write => mem_write
         );
 
     next_pc_unit: entity work.next_pc_logic
