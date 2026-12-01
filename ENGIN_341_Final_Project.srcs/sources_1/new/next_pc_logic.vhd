@@ -5,7 +5,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity next_pc_logic is
     port(
-        pc: in std_logic_vector(7 downto 1);
+        pc: in std_logic_vector(7 downto 0);
         pc_select: in std_logic_vector(1 downto 0);
         imm6: in std_logic_vector(5 downto 0);
         off8: in std_logic_vector(7 downto 0);
