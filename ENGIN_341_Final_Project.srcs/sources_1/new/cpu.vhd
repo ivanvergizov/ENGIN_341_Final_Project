@@ -1,0 +1,124 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity cpu is
+    port(
+        clk, reset: in std_logic;
+        halted: out std_logic;
+        pc_debug: out std_logic_vector(7 downto 0);
+        reg_w_debug: out std_logic;
+        dr_debug: out std_logic_vector(2 downto 0);
+        write_data_debug: out std_logic_vector(15 downto 0)
+    );
+end cpu;
+
+architecture rtl of cpu is
+    signal pc, next_pc, off8: std_logic_vector(7 downto 0);
+    signal ir: std_logic_vector(15 downto 0);
+    signal opcode: std_logic_vector(3 downto 0);
+    signal sr1, sr2, dr, alu_op: std_logic_vector(2 downto 0);
+    signal imm6: std_logic_vector(5 downto 0);
+    signal pc_select: std_logic_vector(1 downto 0);
+
+    signal ir_write, pc_write, alu_out_write, reg_w: std_logic;
+    signal dr_select, ext_select, reg_or_imm: std_logic;
+
+    signal sr1d, sr2d, imm16: std_logic_vector(15 downto 0);
+    signal a, b, alu_b: std_logic_vector(15 downto 0);
+    signal alu_out, alu_out_saved, write_data: std_logic_vector(15 downto 0);
+begin
+    alu_b <= imm16 when reg_or_imm = '1' else b;
+    write_data <= alu_out_saved;
+
+    pc_debug <= pc;
+    reg_w_debug <= reg_w;
+    dr_debug <= dr;
+    write_data_debug <= write_data;
+
+    fetch_unit: entity work.instruction_fetch
+        port map(
+            clk => clk,
+            reset => reset,
+            pc_write => pc_write,
+            next_pc => next_pc,
+            pc => pc,
+            ir_write => ir_write,
+            ir => ir
+        );
+
+    decoder_unit: entity work.instruction_decoder
+        port map(
+            ir => ir,
+            sr1 => sr1,
+            sr2 => sr2,
+            dr => dr,
+            imm6 => imm6,
+            off8 => off8,
+            opcode => opcode,
+            imm16 => imm16,
+            dr_select => dr_select,
+            ext_select => ext_select
+        );
+
+    controller: entity work.control_unit
+        port map(
+            clk => clk,
+            reset => reset,
+            opcode => opcode,
+            fn => ir(2 downto 0),
+            ir_write => ir_write,
+            alu_out_write => alu_out_write,
+            reg_w => reg_w,
+            pc_write => pc_write,
+            dr_select => dr_select,
+            ext_select => ext_select,
+            reg_or_imm => reg_or_imm,
+            alu_op => alu_op,
+            pc_select => pc_select,
+            halted => halted
+        );
+
+    registers: entity work.register_file
+        port map(
+            clk => clk,
+            reset => reset,
+            sr1 => sr1,
+            sr2 => sr2,
+            dr => dr,
+            write_data => write_data,
+            reg_w => reg_w,
+            sr1d => sr1d,
+            sr2d => sr2d
+        );
+
+    datapath: entity work.datapath_registers
+        port map(
+            clk => clk,
+            alu_out_write => alu_out_write,
+            sr1d => sr1d,
+            sr2d => sr2d,
+            alu_out => alu_out,
+            a => a,
+            b => b,
+            alu_out_saved => alu_out_saved
+        );
+
+    alu_unit: entity work.alu
+        port map(
+            a => a,
+            b => alu_b,
+            alu_op => alu_op,
+            alu_out => alu_out,
+            zero => open
+        );
+
+    next_pc_unit: entity work.next_pc_logic
+        port map(
+            pc => pc,
+            pc_select => pc_select,
+            imm6 => imm6,
+            off8 => off8,
+            sr1d => sr1d,
+            next_pc => next_pc
+        );
+end rtl;
