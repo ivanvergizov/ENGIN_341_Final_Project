@@ -15,8 +15,18 @@ architecture rtl of instruction_memory is
     constant halt_word: std_logic_vector(15 downto 0) := "1010000000000000";
     
     constant program_rom: instruction_array := (
-        0 => x"4" & o"0" & o"1" & "000101", --ADDI R1, R0, 5
-        1 => x"4" & o"0" & o"2" & "001100", --ADDI R2, R0, 12
+        0  => "0100" & o"0" & o"1" & "111111", -- ADDI R1, R0, -1
+        1  => "0101" & o"1" & o"2" & "111110", -- ANDI R2, R1, 62
+        2  => "0110" & o"0" & o"3" & "100001", -- ORI R3, R0, 33
+        3  => "1000" & o"3" & o"2" & "100101", -- SW R2, -27(R3)
+        4  => "0111" & o"0" & o"4" & "000110", -- LW R4, 6(R0)
+        5  => "0010" & o"2" & o"4" & "000001", -- BEQ to slot 7
+        7  => "0011" & o"3" & o"4" & "000001", -- BNE to slot 9
+        9  => "1001" & "00000001" & "0000",    -- J to slot 11
+        11 => "0100" & o"0" & o"5" & "011100", -- ADDI R5, R0, 28
+        12 => "0001" & o"5" & o"0" & o"0" & o"0", -- JR R5
+        14 => "0010" & o"3" & o"4" & "000011", -- BEQ should fall through
+        15 => "0011" & o"2" & o"4" & "000010", -- BNE should fall through
         others => halt_word
     );
 begin

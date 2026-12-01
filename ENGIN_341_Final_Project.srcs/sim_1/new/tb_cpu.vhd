@@ -26,6 +26,7 @@ begin
 
     process
         variable writes: natural := 0;
+        variable cycles: natural := 0;
 
         procedure tick is
         begin
@@ -39,17 +40,24 @@ begin
         reset <= '0';
         wait for 1 ns;
 
-        for cycle in 1 to 20 loop
+        for cycle in 1 to 60 loop
             if reg_w_debug = '1' then
                 case writes is
                     when 0 =>
-                        assert dr_debug = o"1" and write_data_debug = x"0005"
-                            report "First write should write 5 into R1"
-                            severity failure;
+                        assert dr_debug = o"1" and write_data_debug = x"FFFF"
+                            report "ADDI should put -1 into R1" severity failure;
                     when 1 =>
-                        assert dr_debug = o"2" and write_data_debug = x"000C"
-                            report "Second write should put 12 into R2"
-                            severity failure;
+                        assert dr_debug = o"2" and write_data_debug = x"003E"
+                            report "ANDI should put 62 into R2" severity failure;
+                    when 2 =>
+                        assert dr_debug = o"3" and write_data_debug = x"0021"
+                            report "ORI should put 33 into R3" severity failure;
+                    when 3 =>
+                        assert dr_debug = o"4" and write_data_debug = x"003E"
+                            report "LW should read the stored 62 into R4" severity failure;
+                    when 4 =>
+                        assert dr_debug = o"5" and write_data_debug = x"001C"
+                            report "ADDI should put the JR target into R5" severity failure;
                     when others =>
                         assert false report "Unexpected extra register write"
                             severity failure;
@@ -58,22 +66,23 @@ begin
             end if;
 
             tick;
+            cycles := cycle;
             exit when halted = '1';
         end loop;
 
-        assert halted = '1'
-            report "CPU should halt within 20 cycles" severity failure;
-        assert writes = 2
-            report "CPU should issue exactly two register writes" severity failure;
-        assert pc_debug = x"04"
-            report "CPU should halt at byte address 4" severity failure;
+        assert halted = '1' and pc_debug = x"20"
+            report "CPU should halt at byte address 32" severity failure;
+        assert writes = 5
+            report "CPU should issue exactly five register writes" severity failure;
+        assert cycles = 52
+            report "The 13 instructions should take 52 cycles" severity failure;
 
         tick;
-        assert halted = '1' and pc_debug = x"04" and reg_w_debug = '0'
-            report "CPU should hold the PC and disable writes after HALT"
+        assert halted = '1' and pc_debug = x"20" and reg_w_debug = '0'
+            report "CPU should hold the PC and disable register writes after HALT"
             severity failure;
 
-        report "Pass: CPU arithmetic integration" severity note;
+        report "Pass: four-stage CPU instruction set" severity note;
         wait;
     end process;
 end sim;

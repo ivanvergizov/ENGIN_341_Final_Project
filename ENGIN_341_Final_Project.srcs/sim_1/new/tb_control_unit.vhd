@@ -21,6 +21,9 @@ begin
             reset => reset,
             opcode => opcode,
             fn => fn,
+            zero => '0',
+            mem_write => open,
+            alu_or_mem => open,
             ir_write => ir_write,
             alu_out_write => alu_out_write,
             reg_w => reg_w,
@@ -56,41 +59,42 @@ begin
         wait for 1 ns;
         check_writes("S0 fetch", "1000");
 
-        tick; -- Enter S1. Supply the opcode that the IR would now output.
+        tick; -- S1
         opcode <= "0100"; -- ADDI
         check_writes("S1 decode", "0000");
 
-        tick;
+        tick; -- S2
         check_writes("S2 execute ADDI", "0100");
         assert alu_op = "000" and reg_or_imm = '1' and ext_select = '1'
-            report "ADDI should add a sign-extended immediate" severity failure;
-
-        tick;
-        check_writes("S3 writeback", "0010");
-        assert dr_select = '0'
-            report "ADDI should use the immediate-format destination" severity failure;
-
-        tick;
-        check_writes("S4 advance PC", "0001");
-        assert pc_select = "01"
-            report "S4 should select PC + 2" severity failure;
-
-        tick;
-        check_writes("Next S0 fetch", "1000");
-        tick; -- Enter S1 for the next instruction.
-        opcode <= "0000"; -- R-type
-        fn <= "001";      -- SUB
-        tick;
-        check_writes("S2 execute SUB", "0100");
-        assert alu_op = "001" and reg_or_imm = '0' and dr_select = '1'
-            report "SUB should use fn, two registers, and the R-type destination"
-            severity failure;
+            report "ADDI should use a signed immediate" severity failure;
 
         tick; -- S3
-        tick; -- S4
+        check_writes("S3 finish ADDI", "0011");
+        assert dr_select = '0' and pc_select = "01"
+            report "ADDI should write its I-type destination and advance PC"
+            severity failure;
+
+        tick; -- S0
+        check_writes("Next S0 fetch", "1000");
+        tick; -- S1
+        opcode <= "0000";
+        fn <= "001"; -- SUB
+
+        tick; -- S2
+        check_writes("S2 execute SUB", "0100");
+        assert alu_op = "001" and reg_or_imm = '0' and dr_select = '1'
+            report "SUB should use fn and the R-type register fields" severity failure;
+
+        tick; -- S3
+        check_writes("S3 finish SUB", "0011");
         tick; -- S0
         tick; -- S1
         opcode <= "1010"; -- HALT
+
+        tick; -- S2
+        check_writes("S2 execute HALT", "0000");
+        tick; -- S3
+        check_writes("S3 finish HALT", "0000");
         tick; -- S12
         assert halted = '1' report "HALT should reach S12" severity failure;
         check_writes("S12 halted", "0000");
@@ -106,7 +110,7 @@ begin
         assert halted = '0' report "Reset should clear halted" severity failure;
         check_writes("S0 after reset", "1000");
 
-        report "Pass: control unit" severity note;
+        report "Pass: four-stage control unit" severity note;
         wait;
     end process;
 end sim;
