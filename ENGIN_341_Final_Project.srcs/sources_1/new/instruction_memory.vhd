@@ -3,6 +3,9 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity instruction_memory is
+    generic(
+        program_select: natural range 0 to 3 := 0
+    );
     port(
     read_address: in std_logic_vector(7 downto 0);
     instruction: out std_logic_vector(15 downto 0)

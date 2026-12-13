@@ -1,0 +1,815 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec 13 16:38:28 2026
+| Host         : thinkpadp1gen4 running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file cpu_timing_summary_routed.rpt -pb cpu_timing_summary_routed.pb -rpx cpu_timing_summary_routed.rpx -warn_on_violation
+| Design       : cpu
+| Device       : 7z010-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity          Description                  Violations  
+---------  ----------------  ---------------------------  ----------  
+TIMING-17  Critical Warning  Non-clocked sequential cell  221         
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (221)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (779)
+5. checking no_input_delay (1)
+6. checking no_output_delay (29)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (221)
+--------------------------
+ There are 221 register/latch pins with no clock driven by root clock pin: clk (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (779)
+--------------------------------------------------
+ There are 779 pins that are not constrained for maximum delay. (HIGH)
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There is 1 input port with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (29)
+--------------------------------
+ There are 29 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+        inf        0.000                      0                  808          inf        0.000                      0                  808           NA           NA                      NA                    NA  
+
+
+There are no user specified timing constraints.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay           808 Endpoints
+Min Delay           808 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        16.348ns  (logic 5.382ns (32.923%)  route 10.966ns (67.077%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=3 LUT6=1 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.275     4.107    fetch_unit/ir_unit/ir_reg[14]_0
+    SLICE_X36Y16         LUT4 (Prop_lut4_I1_O)        0.124     4.231 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_28/O
+                         net (fo=1, routed)           0.000     4.231    datapath/S[0]
+    SLICE_X36Y16         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.781 r  datapath/words_reg_0_127_0_0_i_24/CO[3]
+                         net (fo=1, routed)           0.000     4.781    datapath/words_reg_0_127_0_0_i_24_n_0
+    SLICE_X36Y17         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.003 r  datapath/words_reg_0_127_0_0_i_25/O[0]
+                         net (fo=1, routed)           0.812     5.815    fetch_unit/ir_unit/registers_reg[0][11]_0[4]
+    SLICE_X37Y15         LUT6 (Prop_lut6_I5_O)        0.299     6.114 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_16/O
+                         net (fo=1, routed)           0.000     6.114    fetch_unit/ir_unit/words_reg_0_127_0_0_i_16_n_0
+    SLICE_X37Y15         MUXF7 (Prop_muxf7_I0_O)      0.212     6.326 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_5/O
+                         net (fo=33, routed)          2.519     8.845    data_memory_unit/words_reg_0_127_1_1/A3
+    SLICE_X34Y16         RAMS64E (Prop_rams64e_ADR3_O)
+                                                      0.084     8.929 r  data_memory_unit/words_reg_0_127_1_1/HIGH/O
+                         net (fo=1, routed)           0.000     8.929    data_memory_unit/words_reg_0_127_1_1/O1
+    SLICE_X34Y16         MUXF7 (Prop_muxf7_I1_O)      0.214     9.143 r  data_memory_unit/words_reg_0_127_1_1/F7/O
+                         net (fo=1, routed)           0.578     9.721    fetch_unit/ir_unit/read_data0[0]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I2_O)        0.297    10.018 r  fetch_unit/ir_unit/write_data_debug_OBUF[1]_inst_i_1/O
+                         net (fo=9, routed)           3.729    13.747    write_data_debug_OBUF[1]
+    P16                  OBUF (Prop_obuf_I_O)         2.601    16.348 r  write_data_debug_OBUF[1]_inst/O
+                         net (fo=0)                   0.000    16.348    write_data_debug[1]
+    P16                                                               r  write_data_debug[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[8]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.890ns  (logic 5.748ns (36.171%)  route 10.142ns (63.829%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.284     4.116    datapath/reg_or_imm
+    SLICE_X37Y16         LUT4 (Prop_lut4_I2_O)        0.124     4.240 r  datapath/i__carry_i_4__0/O
+                         net (fo=1, routed)           0.000     4.240    alu_unit/S[0]
+    SLICE_X37Y16         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.772 r  alu_unit/result0_inferred__0/i__carry/CO[3]
+                         net (fo=1, routed)           0.000     4.772    alu_unit/result0_inferred__0/i__carry_n_0
+    SLICE_X37Y17         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     5.106 r  alu_unit/result0_inferred__0/i__carry__0/O[1]
+                         net (fo=1, routed)           0.953     6.059    fetch_unit/ir_unit/data1[5]
+    SLICE_X37Y14         LUT6 (Prop_lut6_I3_O)        0.303     6.362 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_18/O
+                         net (fo=1, routed)           0.000     6.362    fetch_unit/ir_unit/words_reg_0_127_0_0_i_18_n_0
+    SLICE_X37Y14         MUXF7 (Prop_muxf7_I0_O)      0.212     6.574 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_6/O
+                         net (fo=33, routed)          2.037     8.611    data_memory_unit/words_reg_0_127_8_8/A4
+    SLICE_X38Y18         RAMS64E (Prop_rams64e_ADR4_O)
+                                                      0.295     8.906 r  data_memory_unit/words_reg_0_127_8_8/HIGH/O
+                         net (fo=1, routed)           0.000     8.906    data_memory_unit/words_reg_0_127_8_8/O1
+    SLICE_X38Y18         MUXF7 (Prop_muxf7_I1_O)      0.247     9.153 r  data_memory_unit/words_reg_0_127_8_8/F7/O
+                         net (fo=1, routed)           1.040    10.193    fetch_unit/ir_unit/read_data0[7]
+    SLICE_X35Y18         LUT6 (Prop_lut6_I4_O)        0.298    10.491 r  fetch_unit/ir_unit/write_data_debug_OBUF[8]_inst_i_1/O
+                         net (fo=9, routed)           2.775    13.266    write_data_debug_OBUF[8]
+    V17                  OBUF (Prop_obuf_I_O)         2.624    15.890 r  write_data_debug_OBUF[8]_inst/O
+                         net (fo=0)                   0.000    15.890    write_data_debug[8]
+    V17                                                               r  write_data_debug[8] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[12]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.640ns  (logic 6.752ns (43.169%)  route 8.889ns (56.831%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.275     4.107    fetch_unit/ir_unit/ir_reg[14]_0
+    SLICE_X36Y16         LUT4 (Prop_lut4_I1_O)        0.124     4.231 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_28/O
+                         net (fo=1, routed)           0.000     4.231    datapath/S[0]
+    SLICE_X36Y16         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.781 r  datapath/words_reg_0_127_0_0_i_24/CO[3]
+                         net (fo=1, routed)           0.000     4.781    datapath/words_reg_0_127_0_0_i_24_n_0
+    SLICE_X36Y17         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.003 r  datapath/words_reg_0_127_0_0_i_25/O[0]
+                         net (fo=1, routed)           0.812     5.815    fetch_unit/ir_unit/registers_reg[0][11]_0[4]
+    SLICE_X37Y15         LUT6 (Prop_lut6_I5_O)        0.299     6.114 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_16/O
+                         net (fo=1, routed)           0.000     6.114    fetch_unit/ir_unit/words_reg_0_127_0_0_i_16_n_0
+    SLICE_X37Y15         MUXF7 (Prop_muxf7_I0_O)      0.212     6.326 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_5/O
+                         net (fo=33, routed)          1.468     7.794    data_memory_unit/words_reg_0_127_12_12/A3
+    SLICE_X34Y18         RAMS64E (Prop_rams64e_ADR3_O)
+                                                      1.461     9.256 r  data_memory_unit/words_reg_0_127_12_12/LOW/O
+                         net (fo=1, routed)           0.000     9.256    data_memory_unit/words_reg_0_127_12_12/O0
+    SLICE_X34Y18         MUXF7 (Prop_muxf7_I0_O)      0.209     9.465 r  data_memory_unit/words_reg_0_127_12_12/F7/O
+                         net (fo=1, routed)           0.577    10.041    datapath/read_data0[0]
+    SLICE_X35Y19         LUT6 (Prop_lut6_I4_O)        0.297    10.338 r  datapath/write_data_debug_OBUF[12]_inst_i_1/O
+                         net (fo=9, routed)           2.704    13.042    write_data_debug_OBUF[12]
+    R16                  OBUF (Prop_obuf_I_O)         2.599    15.640 r  write_data_debug_OBUF[12]_inst/O
+                         net (fo=0)                   0.000    15.640    write_data_debug[12]
+    R16                                                               r  write_data_debug[12] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[11]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.300ns  (logic 5.485ns (35.847%)  route 9.815ns (64.153%))
+  Logic Levels:           10  (CARRY4=1 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.284     4.116    datapath/reg_or_imm
+    SLICE_X37Y16         LUT4 (Prop_lut4_I2_O)        0.124     4.240 r  datapath/i__carry_i_4__0/O
+                         net (fo=1, routed)           0.000     4.240    alu_unit/S[0]
+    SLICE_X37Y16         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.606     4.846 r  alu_unit/result0_inferred__0/i__carry/O[3]
+                         net (fo=1, routed)           1.058     5.903    fetch_unit/ir_unit/data1[3]
+    SLICE_X33Y16         LUT6 (Prop_lut6_I3_O)        0.306     6.209 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_14/O
+                         net (fo=1, routed)           0.000     6.209    fetch_unit/ir_unit/words_reg_0_127_0_0_i_14_n_0
+    SLICE_X33Y16         MUXF7 (Prop_muxf7_I0_O)      0.238     6.447 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_4/O
+                         net (fo=33, routed)          1.988     8.435    data_memory_unit/words_reg_0_127_11_11/A2
+    SLICE_X34Y18         RAMS64E (Prop_rams64e_ADR2_O)
+                                                      0.298     8.733 r  data_memory_unit/words_reg_0_127_11_11/LOW/O
+                         net (fo=1, routed)           0.000     8.733    data_memory_unit/words_reg_0_127_11_11/O0
+    SLICE_X34Y18         MUXF7 (Prop_muxf7_I0_O)      0.241     8.974 r  data_memory_unit/words_reg_0_127_11_11/F7/O
+                         net (fo=1, routed)           0.665     9.639    fetch_unit/ir_unit/read_data0[10]
+    SLICE_X34Y19         LUT6 (Prop_lut6_I4_O)        0.298     9.937 r  fetch_unit/ir_unit/write_data_debug_OBUF[11]_inst_i_1/O
+                         net (fo=9, routed)           2.768    12.705    write_data_debug_OBUF[11]
+    R17                  OBUF (Prop_obuf_I_O)         2.595    15.300 r  write_data_debug_OBUF[11]_inst/O
+                         net (fo=0)                   0.000    15.300    write_data_debug[11]
+    R17                                                               r  write_data_debug[11] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[9]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.222ns  (logic 5.845ns (38.396%)  route 9.377ns (61.604%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.284     4.116    datapath/reg_or_imm
+    SLICE_X37Y16         LUT4 (Prop_lut4_I2_O)        0.124     4.240 r  datapath/i__carry_i_4__0/O
+                         net (fo=1, routed)           0.000     4.240    alu_unit/S[0]
+    SLICE_X37Y16         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.772 r  alu_unit/result0_inferred__0/i__carry/CO[3]
+                         net (fo=1, routed)           0.000     4.772    alu_unit/result0_inferred__0/i__carry_n_0
+    SLICE_X37Y17         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     5.106 r  alu_unit/result0_inferred__0/i__carry__0/O[1]
+                         net (fo=1, routed)           0.953     6.059    fetch_unit/ir_unit/data1[5]
+    SLICE_X37Y14         LUT6 (Prop_lut6_I3_O)        0.303     6.362 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_18/O
+                         net (fo=1, routed)           0.000     6.362    fetch_unit/ir_unit/words_reg_0_127_0_0_i_18_n_0
+    SLICE_X37Y14         MUXF7 (Prop_muxf7_I0_O)      0.212     6.574 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_6/O
+                         net (fo=33, routed)          2.037     8.611    data_memory_unit/words_reg_0_127_9_9/A4
+    SLICE_X38Y18         RAMS64E (Prop_rams64e_ADR4_O)
+                                                      0.448     9.059 r  data_memory_unit/words_reg_0_127_9_9/LOW/O
+                         net (fo=1, routed)           0.000     9.059    data_memory_unit/words_reg_0_127_9_9/O0
+    SLICE_X38Y18         MUXF7 (Prop_muxf7_I0_O)      0.209     9.268 r  data_memory_unit/words_reg_0_127_9_9/F7/O
+                         net (fo=1, routed)           0.659     9.927    fetch_unit/ir_unit/read_data0[8]
+    SLICE_X39Y18         LUT6 (Prop_lut6_I4_O)        0.297    10.224 r  fetch_unit/ir_unit/write_data_debug_OBUF[9]_inst_i_1/O
+                         net (fo=9, routed)           2.391    12.615    write_data_debug_OBUF[9]
+    R18                  OBUF (Prop_obuf_I_O)         2.607    15.222 r  write_data_debug_OBUF[9]_inst/O
+                         net (fo=0)                   0.000    15.222    write_data_debug[9]
+    R18                                                               r  write_data_debug[9] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[15]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.192ns  (logic 5.663ns (37.279%)  route 9.528ns (62.721%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.275     4.107    fetch_unit/ir_unit/ir_reg[14]_0
+    SLICE_X36Y16         LUT4 (Prop_lut4_I1_O)        0.124     4.231 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_28/O
+                         net (fo=1, routed)           0.000     4.231    datapath/S[0]
+    SLICE_X36Y16         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.781 r  datapath/words_reg_0_127_0_0_i_24/CO[3]
+                         net (fo=1, routed)           0.000     4.781    datapath/words_reg_0_127_0_0_i_24_n_0
+    SLICE_X36Y17         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.003 r  datapath/words_reg_0_127_0_0_i_25/O[0]
+                         net (fo=1, routed)           0.812     5.815    fetch_unit/ir_unit/registers_reg[0][11]_0[4]
+    SLICE_X37Y15         LUT6 (Prop_lut6_I5_O)        0.299     6.114 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_16/O
+                         net (fo=1, routed)           0.000     6.114    fetch_unit/ir_unit/words_reg_0_127_0_0_i_16_n_0
+    SLICE_X37Y15         MUXF7 (Prop_muxf7_I0_O)      0.212     6.326 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_5/O
+                         net (fo=33, routed)          2.519     8.845    data_memory_unit/words_reg_0_127_15_15/A3
+    SLICE_X34Y16         RAMS64E (Prop_rams64e_ADR3_O)
+                                                      0.299     9.144 r  data_memory_unit/words_reg_0_127_15_15/LOW/O
+                         net (fo=1, routed)           0.000     9.144    data_memory_unit/words_reg_0_127_15_15/O0
+    SLICE_X34Y16         MUXF7 (Prop_muxf7_I0_O)      0.241     9.385 r  data_memory_unit/words_reg_0_127_15_15/F7/O
+                         net (fo=1, routed)           0.570     9.955    fetch_unit/ir_unit/read_data0[11]
+    SLICE_X34Y19         LUT6 (Prop_lut6_I4_O)        0.298    10.253 r  fetch_unit/ir_unit/write_data_debug_OBUF[15]_inst_i_1/O
+                         net (fo=9, routed)           2.299    12.552    write_data_debug_OBUF[15]
+    Y19                  OBUF (Prop_obuf_I_O)         2.639    15.192 r  write_data_debug_OBUF[15]_inst/O
+                         net (fo=0)                   0.000    15.192    write_data_debug[15]
+    Y19                                                               r  write_data_debug[15] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[4]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.141ns  (logic 5.667ns (37.431%)  route 9.474ns (62.569%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=3 LUT6=1 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.275     4.107    fetch_unit/ir_unit/ir_reg[14]_0
+    SLICE_X36Y16         LUT4 (Prop_lut4_I1_O)        0.124     4.231 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_28/O
+                         net (fo=1, routed)           0.000     4.231    datapath/S[0]
+    SLICE_X36Y16         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.781 r  datapath/words_reg_0_127_0_0_i_24/CO[3]
+                         net (fo=1, routed)           0.000     4.781    datapath/words_reg_0_127_0_0_i_24_n_0
+    SLICE_X36Y17         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.003 r  datapath/words_reg_0_127_0_0_i_25/O[0]
+                         net (fo=1, routed)           0.812     5.815    fetch_unit/ir_unit/registers_reg[0][11]_0[4]
+    SLICE_X37Y15         LUT6 (Prop_lut6_I5_O)        0.299     6.114 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_16/O
+                         net (fo=1, routed)           0.000     6.114    fetch_unit/ir_unit/words_reg_0_127_0_0_i_16_n_0
+    SLICE_X37Y15         MUXF7 (Prop_muxf7_I0_O)      0.212     6.326 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_5/O
+                         net (fo=33, routed)          2.300     8.626    data_memory_unit/words_reg_0_127_4_4/A3
+    SLICE_X34Y14         RAMS64E (Prop_rams64e_ADR3_O)
+                                                      0.299     8.925 r  data_memory_unit/words_reg_0_127_4_4/LOW/O
+                         net (fo=1, routed)           0.000     8.925    data_memory_unit/words_reg_0_127_4_4/O0
+    SLICE_X34Y14         MUXF7 (Prop_muxf7_I0_O)      0.241     9.166 r  data_memory_unit/words_reg_0_127_4_4/F7/O
+                         net (fo=1, routed)           0.496     9.662    fetch_unit/ir_unit/read_data0[3]
+    SLICE_X35Y14         LUT4 (Prop_lut4_I2_O)        0.298     9.960 r  fetch_unit/ir_unit/write_data_debug_OBUF[4]_inst_i_1/O
+                         net (fo=9, routed)           2.537    12.498    write_data_debug_OBUF[4]
+    N17                  OBUF (Prop_obuf_I_O)         2.643    15.141 r  write_data_debug_OBUF[4]_inst/O
+                         net (fo=0)                   0.000    15.141    write_data_debug[4]
+    N17                                                               r  write_data_debug[4] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[5]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        15.078ns  (logic 5.400ns (35.815%)  route 9.678ns (64.185%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=3 LUT6=1 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.275     4.107    fetch_unit/ir_unit/ir_reg[14]_0
+    SLICE_X36Y16         LUT4 (Prop_lut4_I1_O)        0.124     4.231 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_28/O
+                         net (fo=1, routed)           0.000     4.231    datapath/S[0]
+    SLICE_X36Y16         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.781 r  datapath/words_reg_0_127_0_0_i_24/CO[3]
+                         net (fo=1, routed)           0.000     4.781    datapath/words_reg_0_127_0_0_i_24_n_0
+    SLICE_X36Y17         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.003 r  datapath/words_reg_0_127_0_0_i_25/O[0]
+                         net (fo=1, routed)           0.812     5.815    fetch_unit/ir_unit/registers_reg[0][11]_0[4]
+    SLICE_X37Y15         LUT6 (Prop_lut6_I5_O)        0.299     6.114 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_16/O
+                         net (fo=1, routed)           0.000     6.114    fetch_unit/ir_unit/words_reg_0_127_0_0_i_16_n_0
+    SLICE_X37Y15         MUXF7 (Prop_muxf7_I0_O)      0.212     6.326 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_5/O
+                         net (fo=33, routed)          2.300     8.626    data_memory_unit/words_reg_0_127_5_5/A3
+    SLICE_X34Y14         RAMS64E (Prop_rams64e_ADR3_O)
+                                                      0.084     8.710 r  data_memory_unit/words_reg_0_127_5_5/HIGH/O
+                         net (fo=1, routed)           0.000     8.710    data_memory_unit/words_reg_0_127_5_5/O1
+    SLICE_X34Y14         MUXF7 (Prop_muxf7_I1_O)      0.214     8.924 r  data_memory_unit/words_reg_0_127_5_5/F7/O
+                         net (fo=1, routed)           1.186    10.110    fetch_unit/ir_unit/read_data0[4]
+    SLICE_X38Y12         LUT4 (Prop_lut4_I2_O)        0.297    10.407 r  fetch_unit/ir_unit/write_data_debug_OBUF[5]_inst_i_1/O
+                         net (fo=9, routed)           2.052    12.459    write_data_debug_OBUF[5]
+    W19                  OBUF (Prop_obuf_I_O)         2.619    15.078 r  write_data_debug_OBUF[5]_inst/O
+                         net (fo=0)                   0.000    15.078    write_data_debug[5]
+    W19                                                               r  write_data_debug[5] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[14]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.821ns  (logic 5.868ns (39.591%)  route 8.953ns (60.409%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.284     4.116    datapath/reg_or_imm
+    SLICE_X37Y16         LUT4 (Prop_lut4_I2_O)        0.124     4.240 r  datapath/i__carry_i_4__0/O
+                         net (fo=1, routed)           0.000     4.240    alu_unit/S[0]
+    SLICE_X37Y16         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.772 r  alu_unit/result0_inferred__0/i__carry/CO[3]
+                         net (fo=1, routed)           0.000     4.772    alu_unit/result0_inferred__0/i__carry_n_0
+    SLICE_X37Y17         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     5.106 r  alu_unit/result0_inferred__0/i__carry__0/O[1]
+                         net (fo=1, routed)           0.953     6.059    fetch_unit/ir_unit/data1[5]
+    SLICE_X37Y14         LUT6 (Prop_lut6_I3_O)        0.303     6.362 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_18/O
+                         net (fo=1, routed)           0.000     6.362    fetch_unit/ir_unit/words_reg_0_127_0_0_i_18_n_0
+    SLICE_X37Y14         MUXF7 (Prop_muxf7_I0_O)      0.212     6.574 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_6/O
+                         net (fo=33, routed)          1.337     7.911    data_memory_unit/words_reg_0_127_14_14/A4
+    SLICE_X34Y17         RAMS64E (Prop_rams64e_ADR4_O)
+                                                      0.459     8.370 r  data_memory_unit/words_reg_0_127_14_14/LOW/O
+                         net (fo=1, routed)           0.000     8.370    data_memory_unit/words_reg_0_127_14_14/O0
+    SLICE_X34Y17         MUXF7 (Prop_muxf7_I0_O)      0.209     8.579 r  data_memory_unit/words_reg_0_127_14_14/F7/O
+                         net (fo=1, routed)           0.881     9.460    datapath/read_data0[2]
+    SLICE_X33Y19         LUT6 (Prop_lut6_I4_O)        0.297     9.757 r  datapath/write_data_debug_OBUF[14]_inst_i_1/O
+                         net (fo=9, routed)           2.445    12.202    write_data_debug_OBUF[14]
+    V16                  OBUF (Prop_obuf_I_O)         2.619    14.821 r  write_data_debug_OBUF[14]_inst/O
+                         net (fo=0)                   0.000    14.821    write_data_debug[14]
+    V16                                                               r  write_data_debug[14] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 fetch_unit/ir_unit/ir_reg[14]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            write_data_debug[13]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.778ns  (logic 5.748ns (38.895%)  route 9.030ns (61.105%))
+  Logic Levels:           11  (CARRY4=2 FDRE=1 LUT4=2 LUT6=2 MUXF7=2 OBUF=1 RAMS64E=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y18         FDRE                         0.000     0.000 r  fetch_unit/ir_unit/ir_reg[14]/C
+    SLICE_X42Y18         FDRE (Prop_fdre_C_Q)         0.478     0.478 r  fetch_unit/ir_unit/ir_reg[14]/Q
+                         net (fo=38, routed)          2.053     2.531    fetch_unit/ir_unit/ir[14]
+    SLICE_X35Y15         LUT4 (Prop_lut4_I0_O)        0.301     2.832 r  fetch_unit/ir_unit/i__carry_i_5__0/O
+                         net (fo=49, routed)          1.284     4.116    datapath/reg_or_imm
+    SLICE_X37Y16         LUT4 (Prop_lut4_I2_O)        0.124     4.240 r  datapath/i__carry_i_4__0/O
+                         net (fo=1, routed)           0.000     4.240    alu_unit/S[0]
+    SLICE_X37Y16         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.772 r  alu_unit/result0_inferred__0/i__carry/CO[3]
+                         net (fo=1, routed)           0.000     4.772    alu_unit/result0_inferred__0/i__carry_n_0
+    SLICE_X37Y17         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     5.106 r  alu_unit/result0_inferred__0/i__carry__0/O[1]
+                         net (fo=1, routed)           0.953     6.059    fetch_unit/ir_unit/data1[5]
+    SLICE_X37Y14         LUT6 (Prop_lut6_I3_O)        0.303     6.362 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_18/O
+                         net (fo=1, routed)           0.000     6.362    fetch_unit/ir_unit/words_reg_0_127_0_0_i_18_n_0
+    SLICE_X37Y14         MUXF7 (Prop_muxf7_I0_O)      0.212     6.574 r  fetch_unit/ir_unit/words_reg_0_127_0_0_i_6/O
+                         net (fo=33, routed)          1.337     7.911    data_memory_unit/words_reg_0_127_13_13/A4
+    SLICE_X34Y17         RAMS64E (Prop_rams64e_ADR4_O)
+                                                      0.295     8.206 r  data_memory_unit/words_reg_0_127_13_13/HIGH/O
+                         net (fo=1, routed)           0.000     8.206    data_memory_unit/words_reg_0_127_13_13/O1
+    SLICE_X34Y17         MUXF7 (Prop_muxf7_I1_O)      0.247     8.453 r  data_memory_unit/words_reg_0_127_13_13/F7/O
+                         net (fo=1, routed)           0.951     9.404    datapath/read_data0[1]
+    SLICE_X33Y19         LUT6 (Prop_lut6_I4_O)        0.298     9.702 r  datapath/write_data_debug_OBUF[13]_inst_i_1/O
+                         net (fo=9, routed)           2.451    12.154    write_data_debug_OBUF[13]
+    W16                  OBUF (Prop_obuf_I_O)         2.624    14.778 r  write_data_debug_OBUF[13]_inst/O
+                         net (fo=0)                   0.000    14.778    write_data_debug[13]
+    W16                                                               r  write_data_debug[13] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 datapath/b_reg[7]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_7_7/HIGH/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.304ns  (logic 0.141ns (46.384%)  route 0.163ns (53.616%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y11         FDRE                         0.000     0.000 r  datapath/b_reg[7]/C
+    SLICE_X37Y11         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[7]/Q
+                         net (fo=7, routed)           0.163     0.304    data_memory_unit/words_reg_0_127_7_7/D
+    SLICE_X38Y13         RAMS64E                                      r  data_memory_unit/words_reg_0_127_7_7/HIGH/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[7]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_7_7/LOW/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.304ns  (logic 0.141ns (46.384%)  route 0.163ns (53.616%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y11         FDRE                         0.000     0.000 r  datapath/b_reg[7]/C
+    SLICE_X37Y11         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[7]/Q
+                         net (fo=7, routed)           0.163     0.304    data_memory_unit/words_reg_0_127_7_7/D
+    SLICE_X38Y13         RAMS64E                                      r  data_memory_unit/words_reg_0_127_7_7/LOW/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 registers/registers_reg[4][2]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            datapath/b_reg[2]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.318ns  (logic 0.250ns (78.542%)  route 0.068ns (21.458%))
+  Logic Levels:           3  (FDRE=1 LUT6=1 MUXF7=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y11         FDRE                         0.000     0.000 r  registers/registers_reg[4][2]/C
+    SLICE_X39Y11         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  registers/registers_reg[4][2]/Q
+                         net (fo=2, routed)           0.068     0.209    registers/registers_reg[4][2]
+    SLICE_X38Y11         LUT6 (Prop_lut6_I5_O)        0.045     0.254 r  registers/b[2]_i_3/O
+                         net (fo=1, routed)           0.000     0.254    registers/b[2]_i_3_n_0
+    SLICE_X38Y11         MUXF7 (Prop_muxf7_I1_O)      0.064     0.318 r  registers/b_reg[2]_i_1/O
+                         net (fo=1, routed)           0.000     0.318    datapath/b_reg[15]_1[2]
+    SLICE_X38Y11         FDRE                                         r  datapath/b_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[4]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_4_4/HIGH/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.324ns  (logic 0.141ns (43.559%)  route 0.183ns (56.441%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y13         FDRE                         0.000     0.000 r  datapath/b_reg[4]/C
+    SLICE_X33Y13         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[4]/Q
+                         net (fo=7, routed)           0.183     0.324    data_memory_unit/words_reg_0_127_4_4/D
+    SLICE_X34Y14         RAMS64E                                      r  data_memory_unit/words_reg_0_127_4_4/HIGH/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[4]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_4_4/LOW/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.324ns  (logic 0.141ns (43.559%)  route 0.183ns (56.441%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y13         FDRE                         0.000     0.000 r  datapath/b_reg[4]/C
+    SLICE_X33Y13         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[4]/Q
+                         net (fo=7, routed)           0.183     0.324    data_memory_unit/words_reg_0_127_4_4/D
+    SLICE_X34Y14         RAMS64E                                      r  data_memory_unit/words_reg_0_127_4_4/LOW/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 registers/registers_reg[5][5]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            datapath/b_reg[5]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.329ns  (logic 0.260ns (78.923%)  route 0.069ns (21.077%))
+  Logic Levels:           3  (FDRE=1 LUT6=1 MUXF7=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y13         FDRE                         0.000     0.000 r  registers/registers_reg[5][5]/C
+    SLICE_X41Y13         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  registers/registers_reg[5][5]/Q
+                         net (fo=2, routed)           0.069     0.210    registers/registers_reg[5][5]
+    SLICE_X40Y13         LUT6 (Prop_lut6_I3_O)        0.045     0.255 r  registers/b[5]_i_3/O
+                         net (fo=1, routed)           0.000     0.255    registers/b[5]_i_3_n_0
+    SLICE_X40Y13         MUXF7 (Prop_muxf7_I1_O)      0.074     0.329 r  registers/b_reg[5]_i_1/O
+                         net (fo=1, routed)           0.000     0.329    datapath/b_reg[15]_1[5]
+    SLICE_X40Y13         FDRE                                         r  datapath/b_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[6]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_6_6/HIGH/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.341ns  (logic 0.141ns (41.387%)  route 0.200ns (58.613%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y11         FDRE                         0.000     0.000 r  datapath/b_reg[6]/C
+    SLICE_X40Y11         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[6]/Q
+                         net (fo=7, routed)           0.200     0.341    data_memory_unit/words_reg_0_127_6_6/D
+    SLICE_X38Y13         RAMS64E                                      r  data_memory_unit/words_reg_0_127_6_6/HIGH/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[6]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_6_6/LOW/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.341ns  (logic 0.141ns (41.387%)  route 0.200ns (58.613%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y11         FDRE                         0.000     0.000 r  datapath/b_reg[6]/C
+    SLICE_X40Y11         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  datapath/b_reg[6]/Q
+                         net (fo=7, routed)           0.200     0.341    data_memory_unit/words_reg_0_127_6_6/D
+    SLICE_X38Y13         RAMS64E                                      r  data_memory_unit/words_reg_0_127_6_6/LOW/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[3]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_3_3/HIGH/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.344ns  (logic 0.164ns (47.642%)  route 0.180ns (52.358%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y11         FDRE                         0.000     0.000 r  datapath/b_reg[3]/C
+    SLICE_X38Y11         FDRE (Prop_fdre_C_Q)         0.164     0.164 r  datapath/b_reg[3]/Q
+                         net (fo=5, routed)           0.180     0.344    data_memory_unit/words_reg_0_127_3_3/D
+    SLICE_X38Y14         RAMS64E                                      r  data_memory_unit/words_reg_0_127_3_3/HIGH/I
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 datapath/b_reg[3]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            data_memory_unit/words_reg_0_127_3_3/LOW/I
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.344ns  (logic 0.164ns (47.642%)  route 0.180ns (52.358%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y11         FDRE                         0.000     0.000 r  datapath/b_reg[3]/C
+    SLICE_X38Y11         FDRE (Prop_fdre_C_Q)         0.164     0.164 r  datapath/b_reg[3]/Q
+                         net (fo=5, routed)           0.180     0.344    data_memory_unit/words_reg_0_127_3_3/D
+    SLICE_X38Y14         RAMS64E                                      r  data_memory_unit/words_reg_0_127_3_3/LOW/I
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+

@@ -3,6 +3,9 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity instruction_fetch is
+    generic(
+        program_select: natural range 0 to 3 := 0
+    );
     port(
         clk: in std_logic;
         reset: in std_logic;
@@ -43,6 +46,9 @@ begin
         );
         
     im_unit: entity work.instruction_memory
+        generic map(
+            program_select => program_select
+        )
         port map(
             read_address => read_address,
             instruction => instruction

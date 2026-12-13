@@ -2,6 +2,9 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 entity cpu is
+    generic(
+        program_select: natural range 0 to 3 := 0
+    );
     port(
         clk, reset: in std_logic;
         halted: out std_logic;
@@ -40,6 +43,9 @@ begin
     write_data_debug <= write_data;
 
     fetch_unit: entity work.instruction_fetch
+        generic map(
+            program_select => program_select
+        )
         port map(
             clk => clk,
             reset => reset,

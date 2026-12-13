@@ -19,15 +19,15 @@ begin
     process
     begin
         wait for 1 ns;
-        assert instruction = x"4" & o"0" & o"1" & "000101"
+        assert instruction = "0100" & o"0" & o"1" & "111111"
             report "Wrong instruction at addr 0" severity failure;
             
         read_address <= x"02";
         wait for 1 ns;
-        assert instruction = x"4" & o"0" & o"2" & "001100"
+        assert instruction = "0101" & o"1" & o"2" & "111110"
             report "Wrong instruction at address 2" severity failure;
     
-        read_address <= x"04";
+        read_address <= x"0C";
         wait for 1 ns;
         assert instruction = x"A000"
             report "Unused word should contain Halt" severity failure;

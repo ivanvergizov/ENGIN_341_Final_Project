@@ -9,7 +9,7 @@ architecture sim of tb_alu is
     signal a, b: std_logic_vector(15 downto 0) := (others => '0');
     signal alu_op: std_logic_vector(2 downto 0) := "010";
     signal alu_out: std_logic_vector(15 downto 0);
-    signal zero: std_logic;
+    signal equal: std_logic;
 begin
     alu_test: entity work.alu
         port map(
@@ -17,7 +17,7 @@ begin
             b => b,
             alu_op => alu_op,
             alu_out => alu_out,
-            zero => zero
+            equal => equal
         );
 
     process
@@ -26,7 +26,7 @@ begin
             op_value: in std_logic_vector(2 downto 0);
             a_value, b_value: in std_logic_vector(15 downto 0);
             expected_result: in std_logic_vector(15 downto 0);
-            expected_zero: in std_logic
+            expected_equal: in std_logic
         ) is
         begin
             a <= a_value;
@@ -36,8 +36,8 @@ begin
 
             assert alu_out = expected_result
                 report test_name & " produced the wrong result" severity failure;
-            assert zero = expected_zero
-                report test_name & " produced the wrong zero flag" severity failure;
+            assert equal = expected_equal
+                report test_name & " produced the wrong equal flag" severity failure;
         end procedure;
     begin
         check_alu("ADD", "000", x"0005", x"000C", x"0011", '0');

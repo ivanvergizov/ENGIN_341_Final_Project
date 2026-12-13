@@ -74,14 +74,15 @@ begin
             report "CPU should halt at byte address 32" severity failure;
         assert writes = 5
             report "CPU should issue exactly five register writes" severity failure;
-        assert cycles = 52
-            report "The 13 instructions should take 52 cycles" severity failure;
+        assert cycles = 41
+            report "The 13 instructions should take 41 cycles"
+            severity failure;
 
         tick;
         assert halted = '1' and pc_debug = x"20" and reg_w_debug = '0'
             report "CPU should hold the PC and disable register writes after HALT"
             severity failure;
-
+        report "Clock cycles: " & integer'image(cycles) severity note;
         report "Pass: four-stage CPU instruction set" severity note;
         wait;
     end process;
