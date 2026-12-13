@@ -10,7 +10,8 @@ entity instruction_fetch is
         next_pc: in std_logic_vector(7 downto 0);
         pc: out std_logic_vector(7 downto 0);
         ir_write: in std_logic;
-        ir: out std_logic_vector(15 downto 0)
+        ir: out std_logic_vector(15 downto 0);
+        fetch_opcode: out std_logic_vector(3 downto 0)
     );
 end instruction_fetch;
 
@@ -22,6 +23,7 @@ signal read_address: std_logic_vector(7 downto 0);
 begin
 
     pc <= read_address;
+    fetch_opcode <= instruction(15 downto 12);
 
     pc_unit: entity work.program_counter
         port map(

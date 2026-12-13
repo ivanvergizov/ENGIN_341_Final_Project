@@ -8,7 +8,7 @@ entity alu is
         b: in std_logic_vector(15 downto 0);
         alu_op: in std_logic_vector(2 downto 0);
         alu_out: out std_logic_vector(15 downto 0);
-        zero: out std_logic
+        equal: out std_logic
     );
 end alu;
 
@@ -43,5 +43,5 @@ begin
         end case;
     end process;
     alu_out <= result;
-    zero <= '1' when result = (15 downto 0 => '0') else '0';
+    equal <= '1' when a = b else '0';
 end rtl;

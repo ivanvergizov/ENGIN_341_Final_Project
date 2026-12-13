@@ -15,23 +15,24 @@ end cpu;
 architecture rtl of cpu is
     signal pc, next_pc, off8: std_logic_vector(7 downto 0);
     signal ir: std_logic_vector(15 downto 0);
-    signal opcode: std_logic_vector(3 downto 0);
+    signal fetch_opcode, opcode: std_logic_vector(3 downto 0);
     signal sr1, sr2, dr, alu_op: std_logic_vector(2 downto 0);
     signal imm6: std_logic_vector(5 downto 0);
     signal pc_select: std_logic_vector(1 downto 0);
 
-    signal ir_write, pc_write, alu_out_write, reg_w: std_logic;
+    signal ir_write, pc_write, reg_w: std_logic;
     signal dr_select, ext_select, reg_or_imm: std_logic;
 
     signal sr1d, sr2d, imm16: std_logic_vector(15 downto 0);
     signal a, b, alu_b: std_logic_vector(15 downto 0);
-    signal alu_out, alu_out_saved, write_data: std_logic_vector(15 downto 0);
+    signal alu_out, write_data: std_logic_vector(15 downto 0);
     
-    signal zero, mem_write, alu_or_mem: std_logic;
+    signal equal, mem_write, alu_or_mem: std_logic;
     signal read_data: std_logic_vector(15 downto 0);
+
 begin
     alu_b <= imm16 when reg_or_imm = '1' else b;
-    write_data <= alu_out_saved when alu_or_mem = '1' else read_data;
+    write_data <= alu_out when alu_or_mem = '1' else read_data;
 
     pc_debug <= pc;
     reg_w_debug <= reg_w;
@@ -46,7 +47,8 @@ begin
             next_pc => next_pc,
             pc => pc,
             ir_write => ir_write,
-            ir => ir
+            ir => ir,
+            fetch_opcode => fetch_opcode
         );
 
     decoder_unit: entity work.instruction_decoder
@@ -69,11 +71,10 @@ begin
             reset => reset,
             opcode => opcode,
             fn => ir(2 downto 0),
-            zero => zero,
+            equal => equal,
             mem_write => mem_write,
             alu_or_mem => alu_or_mem,
             ir_write => ir_write,
-            alu_out_write => alu_out_write,
             reg_w => reg_w,
             pc_write => pc_write,
             dr_select => dr_select,
@@ -81,7 +82,8 @@ begin
             reg_or_imm => reg_or_imm,
             alu_op => alu_op,
             pc_select => pc_select,
-            halted => halted
+            halted => halted,
+            fetch_opcode => fetch_opcode
         );
 
     registers: entity work.register_file
@@ -100,13 +102,10 @@ begin
     datapath: entity work.datapath_registers
         port map(
             clk => clk,
-            alu_out_write => alu_out_write,
             sr1d => sr1d,
             sr2d => sr2d,
-            alu_out => alu_out,
             a => a,
-            b => b,
-            alu_out_saved => alu_out_saved
+            b => b
         );
 
     alu_unit: entity work.alu
@@ -115,13 +114,13 @@ begin
             b => alu_b,
             alu_op => alu_op,
             alu_out => alu_out,
-            zero => zero
+            equal => equal
         );
         
     data_memory_unit: entity work.data_memory
         port map(
             clk => clk,
-            address => alu_out_saved(7 downto 0),
+            address => alu_out(7 downto 0),
             write_data => b,
             read_data => read_data,
             mem_write => mem_write
