@@ -1,0 +1,5 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.sim/sim_1/impl/timing/xsim/tb_board_wrapper_time_impl.v,1797209779,verilog,,,,RAM128X1D_HD61;RAM128X1D_HD62;RAM128X1D_HD63;RAM128X1D_HD64;RAM128X1D_HD65;RAM128X1D_HD66;RAM128X1D_HD67;RAM128X1D_HD68;RAM128X1D_HD69;RAM128X1D_HD70;RAM128X1D_HD71;RAM128X1D_HD72;RAM128X1D_HD73;RAM128X1D_HD74;RAM128X1D_HD75;RAM128X1D_UNIQ_BASE_;alu;board_wrapper;button_debounce;button_debounce_0;button_debounce_1;button_debounce_2;control_unit;cpu;data_memory;datapath_registers;glbl;hex_display;instruction_fetch;instruction_register;next_pc_logic;program_counter;register_file,,,../../../../../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,

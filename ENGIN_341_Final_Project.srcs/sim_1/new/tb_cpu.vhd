@@ -21,7 +21,11 @@ begin
             pc_debug => pc_debug,
             reg_w_debug => reg_w_debug,
             dr_debug => dr_debug,
-            write_data_debug => write_data_debug
+            write_data_debug => write_data_debug,
+            view_address => x"00",
+            view_data => open,
+            last_write_address => open,
+            last_write_data => open
         );
 
     process

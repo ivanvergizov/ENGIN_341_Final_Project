@@ -1,0 +1,5 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_board_wrapper'
+ERROR: [VRFC 10-719] formal port/generic <run_period_cycles> is not declared in <board_wrapper> [C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd:28]
+ERROR: [VRFC 10-9458] unit 'sim' is ignored due to previous errors [C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd:7]
+INFO: [VRFC 10-8704] VHDL file 'C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd' is ignored due to errors

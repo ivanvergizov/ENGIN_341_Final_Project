@@ -8,7 +8,8 @@ entity instruction_memory is
     );
     port(
     read_address: in std_logic_vector(7 downto 0);
-    instruction: out std_logic_vector(15 downto 0)
+    instruction: out std_logic_vector(15 downto 0);
+    program_number: in natural range 0 to 3 := program_select
     );
 end instruction_memory;
 
@@ -97,17 +98,18 @@ architecture rtl of instruction_memory is
         17 => "0100" & o"0" & o"3" & "000000", -- ADDI R3, R0, 0
     
         -- Multiplication loop
-        18 => "0010" & o"2" & o"0" & "000110", -- BEQ to slot 25
-        19 => "0101" & o"2" & o"4" & "000001", -- ANDI R4, R2, 1
-        20 => "0010" & o"4" & o"0" & "000001", -- BEQ to slot 22
-        21 => "0000" & o"3" & o"1" & o"3" & o"0", -- ADD R3, R3, R1
-        22 => "0000" & o"1" & o"0" & o"1" & o"6", -- SLL R1, R1
-        23 => "0000" & o"2" & o"0" & o"2" & o"7", -- SRL R2, R2
-        24 => "1001" & "11111001" & "0000",    -- J to slot 18
-    
+        18 => "0000" & o"0" & o"2" & o"4" & o"5", -- SLT R4, R0, R2
+        19 => "0010" & o"4" & o"0" & "000110",     -- BEQ to slot 26
+        20 => "0101" & o"2" & o"4" & "000001",     -- ANDI R4, R2, 1
+        21 => "0010" & o"4" & o"0" & "000001",     -- BEQ to slot 23
+        22 => "0000" & o"3" & o"1" & o"3" & o"0", -- ADD R3, R3, R1
+        23 => "0000" & o"1" & o"0" & o"1" & o"6", -- SLL R1, R1
+        24 => "0000" & o"2" & o"0" & o"2" & o"7", -- SRL R2, R2
+        25 => "1001" & "11111000" & "0000",        -- J to slot 18
+        
         -- Store result
-        25 => "1000" & o"0" & o"3" & "010010", -- SW R3, 18(R0)
-        26 => halt_word,
+        26 => "1000" & o"0" & o"3" & "010010",     -- SW R3, 18(R0)
+        27 => halt_word,
         others => halt_word
     );
     
@@ -163,21 +165,18 @@ architecture rtl of instruction_memory is
         others => halt_word
     );
     
-    function select_rom(sel: natural) return instruction_array is
-    begin
-        case sel is
-            when 1 => return program1_rom;
-            when 2 => return program2_rom;
-            when 3 => return program3_rom;
-            when others => return program_rom;
-        end case;
-    end function;
-    
-    constant selected_rom: instruction_array :=
-        select_rom(program_select);
+    type program_array is array(0 to 3) of instruction_array;
+
+    constant programs: program_array := (
+        program_rom,
+        program1_rom,
+        program2_rom,
+        program3_rom
+    );
 
 begin
-    instruction <= program_rom(to_integer(unsigned(read_address(7 downto 1))))
+    instruction <= programs(program_number)(
+        to_integer(unsigned(read_address(7 downto 1))))
         when read_address(0) = '0'
         else halt_word;
 

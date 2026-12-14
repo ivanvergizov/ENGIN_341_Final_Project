@@ -13,7 +13,8 @@ entity control_unit is
         dr_select, ext_select, reg_or_imm: out std_logic;
         alu_op: out std_logic_vector(2 downto 0);
         pc_select: out std_logic_vector(1 downto 0);
-        halted: out std_logic
+        halted: out std_logic;
+        cpu_enable: in std_logic := '1'
     );
 end control_unit;
 
@@ -26,7 +27,7 @@ begin
         if rising_edge(clk) then
             if reset = '1' then
                 state <= s0;
-            else
+            elsif cpu_enable = '1' then
                 state <= next_state;
             end if;
         end if;
@@ -48,7 +49,7 @@ begin
                   "011" when "0110",
                   "000" when others;
 
-    process(state, opcode, fetch_opcode, equal, reset)
+    process(state, opcode, fetch_opcode, equal, reset, cpu_enable)
     begin
         next_state <= state;
         ir_write <= '0';
@@ -123,6 +124,12 @@ begin
                 when s4 =>
                     halted <= '1';
             end case;
+        end if;
+        if cpu_enable = '0' then
+            ir_write <= '0';
+            reg_w <= '0';
+            pc_write <= '0';
+            mem_write <= '0';
         end if;
     end process;
 end rtl;

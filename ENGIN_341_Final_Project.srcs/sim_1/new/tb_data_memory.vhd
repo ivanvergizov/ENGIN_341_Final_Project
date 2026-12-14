@@ -21,7 +21,9 @@ begin
             address    => address,
             write_data => write_data,
             mem_write  => mem_write,
-            read_data  => read_data
+            read_data  => read_data,
+            view_address => x"00",
+            view_data => open
         );
 
     process

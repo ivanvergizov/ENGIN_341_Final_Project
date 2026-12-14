@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1797197821" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/register_file.dcp">
-  <File Type="PA-TCL" Name="cpu.tcl"/>
-  <File Type="REPORTS-TCL" Name="cpu_reports.tcl"/>
-  <File Type="RDS-RDS" Name="cpu.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="cpu_drc_synth.rpt"/>
-  <File Type="RDS-UTIL" Name="cpu_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="cpu_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="cpu.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="cpu_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="cpu_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1797216873" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/register_file.dcp">
+  <File Type="PA-TCL" Name="board_wrapper.tcl"/>
+  <File Type="REPORTS-TCL" Name="board_wrapper_reports.tcl"/>
+  <File Type="RDS-RDS" Name="board_wrapper.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="board_wrapper_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="board_wrapper_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="board_wrapper_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="board_wrapper.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="board_wrapper_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="board_wrapper_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/alu.vhd">
@@ -17,7 +17,7 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/control_unit.vhd">
+    <File Path="$PSRCDIR/sources_1/new/button_debounce.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -53,6 +53,12 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/control_unit.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PSRCDIR/sources_1/new/register_file.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -83,14 +89,32 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/hex_display.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/board_wrapper.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="cpu"/>
+      <Option Name="TopModule" Val="board_wrapper"/>
       <Option Name="TopAutoSet" Val="TRUE"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
     <Filter Type="Constrs"/>
+    <File Path="$PSRCDIR/constrs_1/new/board_constraints.xdc">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="ConstrsType" Val="XDC"/>
     </Config>
@@ -110,7 +134,16 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-    <Step Id="synth_design"/>
+    <StratHandle Name="Flow_PerfOptimized_high" Flow="Vivado Synthesis 2025">
+      <Desc>Higher performance designs, resource sharing is turned off, the global fanout guide is set to a lower number, FSM extraction forced to one-hot, LUT combining is disabled, equivalent registers are preserved, SRL are inferred  with a larger threshold</Desc>
+    </StratHandle>
+    <Step Id="synth_design">
+      <Option Id="Directive">7</Option>
+      <Option Id="FsmExtraction">1</Option>
+      <Option Id="KeepEquivalentRegisters">1</Option>
+      <Option Id="NoCombineLuts">1</Option>
+      <Option Id="ResourceSharing">2</Option>
+      <Option Id="ShregMinSize">5</Option>
+    </Step>
   </Strategy>
 </GenRun>

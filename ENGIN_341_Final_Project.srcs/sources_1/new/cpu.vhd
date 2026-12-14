@@ -11,7 +11,13 @@ entity cpu is
         pc_debug: out std_logic_vector(7 downto 0);
         reg_w_debug: out std_logic;
         dr_debug: out std_logic_vector(2 downto 0);
-        write_data_debug: out std_logic_vector(15 downto 0)
+        write_data_debug: out std_logic_vector(15 downto 0);
+        view_address: in std_logic_vector(7 downto 0);
+        view_data: out std_logic_vector(15 downto 0);
+        program_number: in natural range 0 to 3 := program_select;
+        cpu_enable: in std_logic := '1';
+        last_write_address: out std_logic_vector(7 downto 0);
+        last_write_data: out std_logic_vector(15 downto 0)
     );
 end cpu;
 
@@ -32,6 +38,8 @@ architecture rtl of cpu is
     
     signal equal, mem_write, alu_or_mem: std_logic;
     signal read_data: std_logic_vector(15 downto 0);
+    
+    signal halted_i, datapath_enable: std_logic;
 
 begin
     alu_b <= imm16 when reg_or_imm = '1' else b;
@@ -41,6 +49,24 @@ begin
     reg_w_debug <= reg_w;
     dr_debug <= dr;
     write_data_debug <= write_data;
+    
+    halted <= halted_i;
+
+    datapath_enable <= cpu_enable and not halted_i and not reset;
+    
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                last_write_address <= (others => '0');
+                last_write_data <= (others => '0');
+    
+            elsif mem_write = '1' and alu_out(0) = '0' then
+                last_write_address <= alu_out(7 downto 0);
+                last_write_data <= b;
+            end if;
+        end if;
+    end process;
 
     fetch_unit: entity work.instruction_fetch
         generic map(
@@ -54,7 +80,8 @@ begin
             pc => pc,
             ir_write => ir_write,
             ir => ir,
-            fetch_opcode => fetch_opcode
+            fetch_opcode => fetch_opcode,
+            program_number => program_number
         );
 
     decoder_unit: entity work.instruction_decoder
@@ -88,7 +115,8 @@ begin
             reg_or_imm => reg_or_imm,
             alu_op => alu_op,
             pc_select => pc_select,
-            halted => halted,
+            halted => halted_i,
+            cpu_enable => cpu_enable,
             fetch_opcode => fetch_opcode
         );
 
@@ -111,7 +139,8 @@ begin
             sr1d => sr1d,
             sr2d => sr2d,
             a => a,
-            b => b
+            b => b,
+            cpu_enable => datapath_enable
         );
 
     alu_unit: entity work.alu
@@ -129,7 +158,9 @@ begin
             address => alu_out(7 downto 0),
             write_data => b,
             read_data => read_data,
-            mem_write => mem_write
+            mem_write => mem_write,
+            view_address => view_address,
+            view_data => view_data
         );
 
     next_pc_unit: entity work.next_pc_logic

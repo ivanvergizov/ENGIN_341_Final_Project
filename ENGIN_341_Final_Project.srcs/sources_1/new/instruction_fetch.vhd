@@ -14,7 +14,8 @@ entity instruction_fetch is
         pc: out std_logic_vector(7 downto 0);
         ir_write: in std_logic;
         ir: out std_logic_vector(15 downto 0);
-        fetch_opcode: out std_logic_vector(3 downto 0)
+        fetch_opcode: out std_logic_vector(3 downto 0);
+        program_number: in natural range 0 to 3 := program_select
     );
 end instruction_fetch;
 
@@ -51,7 +52,8 @@ begin
         )
         port map(
             read_address => read_address,
-            instruction => instruction
+            instruction => instruction,
+            program_number => program_number
         );
 
 end rtl;

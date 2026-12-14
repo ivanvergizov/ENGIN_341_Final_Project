@@ -1,0 +1,21 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/alu.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/button_debounce.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/program_counter.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/instruction_register.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/instruction_memory.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/instruction_fetch.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/instruction_decoder.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/control_unit.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/register_file.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/datapath_registers.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/data_memory.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/next_pc_logic.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/cpu.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/hex_display.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sources_1/new/board_wrapper.vhd" \
+"../../../../ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd" \
+
+# Do not sort compile order
+nosort

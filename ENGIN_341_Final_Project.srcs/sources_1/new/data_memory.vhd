@@ -11,7 +11,9 @@ entity data_memory is
         address: in std_logic_vector(7 downto 0);
         write_data: in std_logic_vector(15 downto 0);
         read_data: out std_logic_vector(15 downto 0);
-        mem_write: in std_logic
+        mem_write: in std_logic;
+        view_address: in std_logic_vector(7 downto 0);
+        view_data: out std_logic_vector(15 downto 0)
     );
 end data_memory;
 
@@ -24,6 +26,10 @@ architecture rtl of data_memory is
 begin
     read_data <= words(to_integer(unsigned(address(7 downto 1))))
         when address(0) = '0'
+        else (others => '0');
+        
+    view_data <= words(to_integer(unsigned(view_address(7 downto 1))))
+        when view_address(0) = '0'
         else (others => '0');
 
     process(clk)
