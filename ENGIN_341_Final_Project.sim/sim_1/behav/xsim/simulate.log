@@ -1,3 +1,9 @@
 Time resolution is 1 ps
-Note: PASS: board wrapper
-Time: 40990 ns  Iteration: 0  Process: /tb_board_wrapper/line__42  File: C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd
+Note: PASS: Program 3
+Time: 5447 ns  Iteration: 0  Process: /tb_program3/test/line__56  File: C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_programs.vhd
+Note: Clock cycles: 543
+Time: 5447 ns  Iteration: 0  Process: /tb_program3/test/line__56  File: C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_programs.vhd
+Note: PASS: Program 3
+Time: 5447 ns  Iteration: 0  Process: /tb_program3/test/line__56  File: C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_programs.vhd
+Note: Clock cycles: 543
+Time: 5447 ns  Iteration: 0  Process: /tb_program3/test/line__56  File: C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_programs.vhd

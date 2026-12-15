@@ -1,100 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1797216977">
-  <File Type="PA-TCL" Name="board_wrapper.tcl"/>
   <File Type="REPORTS-TCL" Name="board_wrapper_reports.tcl"/>
-  <File Type="INIT-TIMING" Name="board_wrapper_timing_summary_init.rpt"/>
-  <File Type="OPT-DCP" Name="board_wrapper_opt.dcp"/>
+  <File Type="ROUTE-PWR-SUM" Name="board_wrapper_power_summary_routed.pb"/>
+  <File Type="BITSTR-MMI" Name="board_wrapper.mmi"/>
   <File Type="OPT-DRC" Name="board_wrapper_drc_opted.rpt"/>
-  <File Type="OPT-UTIL" Name="board_wrapper_utilization_opted.rpt"/>
-  <File Type="OPT-UTIL-PB" Name="board_wrapper_utilization_opted.pb"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="board_wrapper_methodology_drc_opted.rpt"/>
-  <File Type="OPT-HWDEF" Name="board_wrapper.hwdef"/>
-  <File Type="OPT-TIMING" Name="board_wrapper_timing_summary_opted.rpt"/>
-  <File Type="OPT-RQA-PB" Name="board_wrapper_rqa_opted.pb"/>
-  <File Type="PWROPT-DCP" Name="board_wrapper_pwropt.dcp"/>
-  <File Type="PWROPT-DRC" Name="board_wrapper_drc_pwropted.rpt"/>
-  <File Type="PWROPT-TIMING" Name="board_wrapper_timing_summary_pwropted.rpt"/>
-  <File Type="PLACE-DCP" Name="board_wrapper_placed.dcp"/>
-  <File Type="PLACE-IO" Name="board_wrapper_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="board_wrapper_clock_utilization_placed.rpt"/>
+  <File Type="BG-DRC" Name="board_wrapper.drc"/>
+  <File Type="ROUTE-STATUS-PB" Name="board_wrapper_route_status.pb"/>
+  <File Type="BG-BGN" Name="board_wrapper.bgn"/>
   <File Type="PLACE-UTIL" Name="board_wrapper_utilization_placed.rpt"/>
   <File Type="PLACE-UTIL-PB" Name="board_wrapper_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="board_wrapper_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="board_wrapper_incremental_reuse_placed.rpt"/>
-  <File Type="PLACE-PRE-SIMILARITY" Name="board_wrapper_incremental_reuse_pre_placed.rpt"/>
-  <File Type="PLACE-TIMING" Name="board_wrapper_timing_summary_placed.rpt"/>
-  <File Type="PLACE-RQA-PB" Name="board_wrapper_rqa_placed.pb"/>
-  <File Type="POSTPLACE-PWROPT-DCP" Name="board_wrapper_postplace_pwropt.dcp"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="board_wrapper_timing_summary_postplace_pwropted.rpt"/>
-  <File Type="PHYSOPT-DCP" Name="board_wrapper_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="board_wrapper_drc_physopted.rpt"/>
-  <File Type="PHYSOPT-TIMING" Name="board_wrapper_timing_summary_physopted.rpt"/>
-  <File Type="ROUTE-ERROR-DCP" Name="board_wrapper_routed_error.dcp"/>
-  <File Type="ROUTE-DCP" Name="board_wrapper_routed.dcp"/>
-  <File Type="ROUTE-BLACKBOX-DCP" Name="board_wrapper_routed_bb.dcp"/>
-  <File Type="ROUTE-UTIL" Name="board_wrapper_utilization_routed.rpt"/>
-  <File Type="ROUTE-UTIL-PB" Name="board_wrapper_utilization_routed.pb"/>
-  <File Type="ROUTE-DRC" Name="board_wrapper_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="board_wrapper_drc_routed.pb"/>
-  <File Type="ROUTE-DRC-RPX" Name="board_wrapper_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="board_wrapper_methodology_drc_routed.rpt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="board_wrapper_methodology_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="board_wrapper_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-PWR" Name="board_wrapper_power_routed.rpt"/>
-  <File Type="ROUTE-PWR-SUM" Name="board_wrapper_power_summary_routed.pb"/>
-  <File Type="ROUTE-PWR-RPX" Name="board_wrapper_power_routed.rpx"/>
-  <File Type="ROUTE-STATUS" Name="board_wrapper_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="board_wrapper_route_status.pb"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="board_wrapper_timing_summary_routed.rpt"/>
-  <File Type="ROUTE-TIMING-PB" Name="board_wrapper_timing_summary_routed.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="board_wrapper_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="board_wrapper_incremental_reuse_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="board_wrapper_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW" Name="board_wrapper_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW-PB" Name="board_wrapper_bus_skew_routed.pb"/>
-  <File Type="ROUTE-BUS-SKEW-RPX" Name="board_wrapper_bus_skew_routed.rpx"/>
-  <File Type="ROUTE-RQS-PB" Name="board_wrapper_rqs_routed.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-DCP" Name="board_wrapper_postroute_physopt.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="board_wrapper_postroute_physopt_bb.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="board_wrapper_timing_summary_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="board_wrapper_timing_summary_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="board_wrapper_timing_summary_postroute_physopted.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="board_wrapper_bus_skew_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="board_wrapper_bus_skew_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="board_wrapper_bus_skew_postroute_physopted.rpx"/>
-  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="board_wrapper.nts"/>
-  <File Type="NOC_SOLUTION_FILE" Name="board_wrapper.ncr"/>
-  <File Type="BG-BIT" Name="board_wrapper.bit"/>
+  <File Type="PLACE-IO" Name="board_wrapper_io_placed.rpt"/>
   <File Type="BG-BIN" Name="board_wrapper.bin"/>
+  <File Type="PLACE-CTRL" Name="board_wrapper_control_sets_placed.rpt"/>
+  <File Type="ROUTE-PWR-RPX" Name="board_wrapper_power_routed.rpx"/>
   <File Type="BITSTR-MSK" Name="board_wrapper.msk"/>
   <File Type="BITSTR-RBT" Name="board_wrapper.rbt"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="board_wrapper_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-RPX" Name="board_wrapper_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="board_wrapper_route_status.rpt"/>
+  <File Type="PA-TCL" Name="board_wrapper.tcl"/>
+  <File Type="ROUTE-PWR" Name="board_wrapper_power_routed.rpt"/>
+  <File Type="ROUTE-DRC" Name="board_wrapper_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-RPX" Name="board_wrapper_drc_routed.rpx"/>
+  <File Type="ROUTE-DRC-PB" Name="board_wrapper_drc_routed.pb"/>
+  <File Type="BITSTR-SYSDEF" Name="board_wrapper.sysdef"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="board_wrapper_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="board_wrapper_methodology_drc_routed.rpx"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="board_wrapper.ltx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="board_wrapper_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-SIMILARITY" Name="board_wrapper_incremental_reuse_routed.rpt"/>
+  <File Type="RDI-RDI" Name="board_wrapper.vdi"/>
+  <File Type="ROUTE-CLK" Name="board_wrapper_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="board_wrapper_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="board_wrapper_bus_skew_routed.rpx"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="board_wrapper_bus_skew_routed.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="board_wrapper_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="board_wrapper_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="board_wrapper_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="board_wrapper_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="board_wrapper_bus_skew_postroute_physopted.rpx"/>
+  <File Type="BG-BIT" Name="board_wrapper.bit"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="board_wrapper_bus_skew_postroute_physopted.pb"/>
   <File Type="BITSTR-NKY" Name="board_wrapper.nky"/>
   <File Type="BITSTR-BMM" Name="board_wrapper_bd.bmm"/>
-  <File Type="BITSTR-MMI" Name="board_wrapper.mmi"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="OPT-HWDEF" Name="board_wrapper.hwdef"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="board_wrapper_incremental_reuse_pre_placed.rpt"/>
+  <File Type="ROUTE-DCP" Name="board_wrapper_routed.dcp"/>
+  <File Type="ROUTE-ERROR-DCP" Name="board_wrapper_routed_error.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="board_wrapper_routed_bb.dcp"/>
+  <File Type="ROUTE-TIMING-PB" Name="board_wrapper_timing_summary_routed.pb"/>
+  <File Type="OPT-DCP" Name="board_wrapper_opt.dcp"/>
+  <File Type="PLACE-DCP" Name="board_wrapper_placed.dcp"/>
+  <File Type="PWROPT-DCP" Name="board_wrapper_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="board_wrapper_postplace_pwropt.dcp"/>
+  <File Type="PHYSOPT-DCP" Name="board_wrapper_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="board_wrapper_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="board_wrapper_postroute_physopt_bb.dcp"/>
   <File Type="PDI-FILE" Name="board_wrapper.pdi"/>
   <File Type="BOOT-PDI-FILE" Name="board_wrapper_boot.pdi"/>
   <File Type="PL-PDI-FILE" Name="board_wrapper_pld.pdi"/>
   <File Type="RCFI_FILE" Name="board_wrapper.rcfi"/>
   <File Type="CFI_FILE" Name="board_wrapper.cfi"/>
   <File Type="RNPI_FILE" Name="board_wrapper.rnpi"/>
-  <File Type="RCDO-FILE" Name="board_wrapper.rcdo"/>
-  <File Type="MARKER-RNPI-FILE" Name="board_wrapper_markers.rnpi"/>
-  <File Type="MARKER-RCDO-FILE" Name="board_wrapper_markers.rcdo"/>
-  <File Type="BOOT_RNPI_FILE" Name="board_wrapper_boot.rnpi"/>
-  <File Type="BOOT_MARKER_RNPI_FILE" Name="board_wrapper_boot_markers.rnpi"/>
-  <File Type="PL_RNPI_FILE" Name="board_wrapper_pld.rnpi"/>
-  <File Type="PL_MARKER_RNPI_FILE" Name="board_wrapper_pld_markers.rnpi"/>
-  <File Type="PL_MASK_RNPI_FILE" Name="board_wrapper_pld_mask.rnpi"/>
-  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="board_wrapper_pld_shutdown.rnpi"/>
-  <File Type="PL_UNMASK_RNPI_FILE" Name="board_wrapper_pld_unmask.rnpi"/>
-  <File Type="PL-RCDO-FILE" Name="board_wrapper_pld.rcdo"/>
-  <File Type="PL-CLEAR-RCDO-FILE" Name="board_wrapper_pld_clear.rcdo"/>
-  <File Type="PL_MARKER_RCDO_FILE" Name="board_wrapper_pld_markers.rcdo"/>
-  <File Type="PL_MASK_RCDO_FILE" Name="board_wrapper_pld_mask.rcdo"/>
-  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="board_wrapper_pld_unmask_markers.rcdo"/>
-  <File Type="PL_UNMASK_RCDO_FILE" Name="board_wrapper_pld_unmask.rcdo"/>
   <File Type="NPI_FILE" Name="board_wrapper.npi"/>
   <File Type="RBD_FILE" Name="board_wrapper.rbd"/>
+  <File Type="ROUTE-RQS" Name="board_wrapper_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="board_wrapper_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <File Type="MMI-FILE" Name="board_wrapper.mmi"/>
   <File Type="BIF-FILE" Name="board_wrapper.bif"/>
   <File Type="BOOT-BIF-FILE" Name="board_wrapper_boot.bif"/>
@@ -102,17 +77,24 @@
   <File Type="LTX-FILE" Name="board_wrapper.ltx"/>
   <File Type="BOOT-LTX-FILE" Name="board_wrapper_boot.ltx"/>
   <File Type="PL-LTX-FILE" Name="board_wrapper_pld.ltx"/>
-  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
-  <File Type="BITSTR-LTX" Name="board_wrapper.ltx"/>
-  <File Type="BITSTR-SYSDEF" Name="board_wrapper.sysdef"/>
-  <File Type="BG-BGN" Name="board_wrapper.bgn"/>
-  <File Type="BG-DRC" Name="board_wrapper.drc"/>
-  <File Type="RDI-RDI" Name="board_wrapper.vdi"/>
-  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
-  <File Type="ROUTE-RQS" Name="board_wrapper_routed.rqs"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS" Name="board_wrapper_postroute_physopted.rqs"/>
-  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
+  <File Type="RCDO-FILE" Name="board_wrapper.rcdo"/>
+  <File Type="MARKER-RCDO-FILE" Name="board_wrapper_markers.rcdo"/>
+  <File Type="PL-RCDO-FILE" Name="board_wrapper_pld.rcdo"/>
+  <File Type="MARKER-RNPI-FILE" Name="board_wrapper_markers.rnpi"/>
+  <File Type="BOOT_RNPI_FILE" Name="board_wrapper_boot.rnpi"/>
+  <File Type="PL_RNPI_FILE" Name="board_wrapper_pld.rnpi"/>
+  <File Type="BOOT_MARKER_RNPI_FILE" Name="board_wrapper_boot_markers.rnpi"/>
+  <File Type="PL_MARKER_RNPI_FILE" Name="board_wrapper_pld_markers.rnpi"/>
+  <File Type="PL_MASK_RNPI_FILE" Name="board_wrapper_pld_mask.rnpi"/>
+  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="board_wrapper_pld_shutdown.rnpi"/>
+  <File Type="PL_UNMASK_RNPI_FILE" Name="board_wrapper_pld_unmask.rnpi"/>
+  <File Type="PL-CLEAR-RCDO-FILE" Name="board_wrapper_pld_clear.rcdo"/>
+  <File Type="PL_MARKER_RCDO_FILE" Name="board_wrapper_pld_markers.rcdo"/>
+  <File Type="PL_MASK_RCDO_FILE" Name="board_wrapper_pld_mask.rcdo"/>
+  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="board_wrapper_pld_unmask_markers.rcdo"/>
+  <File Type="PL_UNMASK_RCDO_FILE" Name="board_wrapper_pld_unmask.rcdo"/>
+  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="board_wrapper.nts"/>
+  <File Type="NOC_SOLUTION_FILE" Name="board_wrapper.ncr"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/alu.vhd">
@@ -238,9 +220,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Performance_ExplorePostRoutePhysOpt" Flow="Vivado Implementation 2025">
-      <Desc>Similar to Peformance_Explore, but enables the physical optimization step (phys_opt_design) with the Explore directive after routing.</Desc>
-    </StratHandle>
+    <StratHandle Name="Performance_ExplorePostRoutePhysOpt" Flow="Vivado Implementation 2025"/>
     <Step Id="init_design"/>
     <Step Id="opt_design">
       <Option Id="Directive">0</Option>
@@ -261,5 +241,6 @@
       <Option Id="Directive">0</Option>
     </Step>
     <Step Id="write_bitstream"/>
+    <Step Id="write_device_image"/>
   </Strategy>
 </GenRun>

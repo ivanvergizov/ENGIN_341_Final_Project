@@ -1,8 +1,0 @@
-INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sources_1/new/instruction_fetch.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'instruction_fetch'
-INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sources_1/new/cpu.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'cpu'
-INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sources_1/new/board_wrapper.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'board_wrapper'
-INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ivanv/Documents/School/2026_Fall/ENGIN_341_Advanced_Digital_Design/Final Project/ENGIN_341_Final_Project/ENGIN_341_Final_Project.srcs/sim_1/new/tb_board_wrapper.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'tb_board_wrapper'
